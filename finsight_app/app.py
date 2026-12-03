@@ -35,28 +35,43 @@ CSS = """
 html, body, [class*="css"], .stApp { font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; }
 .block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px; }
 header[data-testid="stHeader"] { background: transparent; }
+
+/* Custom blocks take their text colour from the active theme and use a
+   translucent grey surface, so they read in both light and dark mode. */
 .fs-brand { display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap; margin-bottom:.15rem; }
 .fs-title { font-family:'Source Serif 4', Georgia, serif; font-weight:700; font-size:2.5rem;
-            color:#0F1B2D; letter-spacing:-.02em; line-height:1.1; margin:0; }
-.fs-title span { color:#0B6E4F; }
-.fs-tag { color:#5B6B7F; font-size:1.02rem; margin:0 0 1.1rem 0; max-width:760px; }
+            color:inherit; letter-spacing:-.02em; line-height:1.1; margin:0; }
+.fs-title span { color:#1F9D75; }
+.fs-tag { color:inherit; opacity:.75; font-size:1.02rem; margin:0 0 1.1rem 0; max-width:760px; }
 .fs-strip { background:#0F1B2D; color:#E8EEF5; border-radius:10px; padding:.7rem 1.1rem;
             display:flex; gap:1.6rem; flex-wrap:wrap; align-items:center; margin:.4rem 0 1rem 0; font-size:.92rem; }
 .fs-strip b { color:#fff; font-weight:600; }
 .fs-strip .k { color:#9FB3C8; margin-right:.35rem; }
-.fs-step { background:#fff; border:1px solid #E3E8EF; border-radius:12px; padding:1rem 1.15rem; height:100%; }
-.fs-step .n { font-family:'Source Serif 4', Georgia, serif; font-size:1.7rem; font-weight:700; color:#0B6E4F; line-height:1; }
-.fs-step h4 { margin:.35rem 0 .25rem 0; font-size:1.02rem; color:#0F1B2D; }
-.fs-step p { margin:0; color:#5B6B7F; font-size:.9rem; }
-.fs-note { color:#5B6B7F; font-size:.85rem; }
-.fs-obs { background:#fff; border:1px solid #E3E8EF; border-left:4px solid #0B6E4F; border-radius:8px;
-          padding:.65rem .95rem; margin-bottom:.5rem; font-size:.95rem; }
-div[data-testid="stMetric"] { background:#fff; border:1px solid #E3E8EF; border-radius:10px; padding:.75rem .95rem; }
+.fs-step { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.28);
+           border-radius:12px; padding:1rem 1.15rem; height:100%; }
+.fs-step .n { font-family:'Source Serif 4', Georgia, serif; font-size:1.7rem; font-weight:700; color:#1F9D75; line-height:1; }
+.fs-step h4 { margin:.35rem 0 .25rem 0; font-size:1.02rem; color:inherit; }
+.fs-step p { margin:0; color:inherit; opacity:.75; font-size:.9rem; }
+.fs-note { color:inherit; opacity:.7; font-size:.85rem; }
+.fs-obs { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.25); border-left:4px solid #1F9D75;
+          border-radius:8px; padding:.65rem .95rem; margin-bottom:.5rem; font-size:.95rem; color:inherit; }
+div[data-testid="stMetric"] { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.28);
+                              border-radius:10px; padding:.75rem .95rem; }
 div[data-testid="stMetricValue"] { font-family:'Source Serif 4', Georgia, serif; font-weight:700; }
-div[data-testid="stMetricLabel"] p { color:#5B6B7F; font-size:.82rem; }
 button[data-baseweb="tab"] { font-weight:500; }
-.fs-foot { color:#5B6B7F; font-size:.82rem; margin-top:2.2rem; border-top:1px solid #E3E8EF; padding-top:.8rem; }
-.fs-foot a { color:#0B6E4F; text-decoration:none; font-weight:500; }
+.fs-foot { color:inherit; opacity:.75; font-size:.82rem; margin-top:2.2rem;
+           border-top:1px solid rgba(128,128,128,.3); padding-top:.8rem; }
+.fs-foot a { color:#1F9D75; text-decoration:none; font-weight:500; }
+
+/* Brand green for buttons and tabs even if the theme file is not deployed. */
+button[kind="primary"], button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background-color:#0B6E4F !important; border-color:#0B6E4F !important; color:#fff !important; }
+button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
+    background-color:#0A5C42 !important; border-color:#0A5C42 !important; }
+div[data-baseweb="tab-highlight"] { background-color:#1F9D75 !important; }
+button[data-baseweb="tab"][aria-selected="true"], button[data-baseweb="tab"][aria-selected="true"] p {
+    color:#1F9D75 !important; }
 </style>
 """
 
