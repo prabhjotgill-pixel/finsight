@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import xlsxwriter
 
-from . import kpis
+from . import config, kpis
 from .constants import AMBER, GREEN, INK, NAVY, PAPER, RED
 from .pipeline import SECTION_ORDER, Results, ordered_keys
 from .spec import Col, Report
@@ -378,7 +378,10 @@ def _write_index(ws, f: _Formats, results: Results, keys: list[str]) -> None:
     ws.set_column(4, 4, 10)
 
     ws.write(1, 1, "FinSight", f.get(bold=True, font_size=22, font_color=NAVY))
-    ws.write(2, 1, "Finance analytics report pack", f.get(font_size=11, font_color="#5B6B7F"))
+    byline = "Finance analytics report pack"
+    if config.AUTHOR_NAME:
+        byline += f"   |   by {config.AUTHOR_NAME}"
+    ws.write(2, 1, byline, f.get(font_size=11, font_color="#5B6B7F"))
     ws.write(3, 1, f"{data.company_name}   |   as on {data.report_date:%d-%b-%Y}",
              f.get(bold=True))
     ws.write(4, 1, "Click a sheet name to open it. Every sheet has a button back here.",
