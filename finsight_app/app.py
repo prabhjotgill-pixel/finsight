@@ -33,45 +33,94 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap');
 html, body, [class*="css"], .stApp { font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; }
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px; }
+.block-container { padding-top: 1.2rem; padding-bottom: 3rem; max-width: 1280px; }
 header[data-testid="stHeader"] { background: transparent; }
 
-/* Custom blocks take their text colour from the active theme and use a
-   translucent grey surface, so they read in both light and dark mode. */
-.fs-brand { display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap; margin-bottom:.15rem; }
-.fs-title { font-family:'Source Serif 4', Georgia, serif; font-weight:700; font-size:2.5rem;
-            color:inherit; letter-spacing:-.02em; line-height:1.1; margin:0; }
-.fs-title span { color:#1F9D75; }
-.fs-tag { color:inherit; opacity:.75; font-size:1.02rem; margin:0 0 1.1rem 0; max-width:760px; }
-.fs-strip { background:#0F1B2D; color:#E8EEF5; border-radius:10px; padding:.7rem 1.1rem;
-            display:flex; gap:1.6rem; flex-wrap:wrap; align-items:center; margin:.4rem 0 1rem 0; font-size:.92rem; }
-.fs-strip b { color:#fff; font-weight:600; }
-.fs-strip .k { color:#9FB3C8; margin-right:.35rem; }
-.fs-step { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.28);
-           border-radius:12px; padding:1rem 1.15rem; height:100%; }
-.fs-step .n { font-family:'Source Serif 4', Georgia, serif; font-size:1.7rem; font-weight:700; color:#1F9D75; line-height:1; }
-.fs-step h4 { margin:.35rem 0 .25rem 0; font-size:1.02rem; color:inherit; }
-.fs-step p { margin:0; color:inherit; opacity:.75; font-size:.9rem; }
-.fs-note { color:inherit; opacity:.7; font-size:.85rem; }
-.fs-obs { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.25); border-left:4px solid #1F9D75;
-          border-radius:8px; padding:.65rem .95rem; margin-bottom:.5rem; font-size:.95rem; color:inherit; }
-div[data-testid="stMetric"] { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.28);
-                              border-radius:10px; padding:.75rem .95rem; }
-div[data-testid="stMetricValue"] { font-family:'Source Serif 4', Georgia, serif; font-weight:700; }
-button[data-baseweb="tab"] { font-weight:500; }
-.fs-foot { color:inherit; opacity:.75; font-size:.82rem; margin-top:2.2rem;
-           border-top:1px solid rgba(128,128,128,.3); padding-top:.8rem; }
-.fs-foot a { color:#1F9D75; text-decoration:none; font-weight:500; }
+/* ---- hero ---------------------------------------------------------- */
+.fs-hero { position:relative; overflow:hidden; border-radius:20px; padding:2.1rem 2.3rem 1.9rem; margin:.2rem 0 1.3rem;
+  color:#fff; box-shadow:0 14px 34px rgba(15,27,45,.28);
+  background: radial-gradient(900px 340px at 92% -20%, rgba(47,191,143,.55), transparent 62%),
+              radial-gradient(600px 300px at -5% 120%, rgba(79,124,172,.45), transparent 60%),
+              linear-gradient(135deg,#0B1626 0%,#10304A 58%,#0B6E4F 150%); }
+.fs-hero::after { content:""; position:absolute; right:14px; bottom:8px; width:380px; height:150px; opacity:.55; pointer-events:none;
+  background-repeat:no-repeat; background-size:contain; background-position:right bottom;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150'><g fill='%232FBF8F' fill-opacity='.35'><rect x='8' y='96' width='26' height='54' rx='5'/><rect x='48' y='78' width='26' height='72' rx='5'/><rect x='88' y='88' width='26' height='62' rx='5'/><rect x='128' y='62' width='26' height='88' rx='5'/><rect x='168' y='70' width='26' height='80' rx='5'/><rect x='208' y='44' width='26' height='106' rx='5'/><rect x='248' y='54' width='26' height='96' rx='5'/><rect x='288' y='30' width='26' height='120' rx='5'/><rect x='328' y='38' width='26' height='112' rx='5'/></g><polyline points='21,80 61,60 101,70 141,42 181,50 221,24 261,34 301,10 341,18' fill='none' stroke='%23E09F3E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+.fs-hero-in { position:relative; z-index:1; max-width:760px; }
+.fs-eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.74rem; font-weight:600; color:#7FE0BC; margin-bottom:.5rem; }
+.fs-hero-title { font-family:'Source Serif 4', Georgia, serif; font-weight:700; font-size:3.1rem; line-height:1.05;
+  letter-spacing:-.02em; margin:0; color:#fff; display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem .9rem; }
+.fs-hero-title .g { color:#2FBF8F; }
+.fs-by { font-family:'IBM Plex Sans', sans-serif; font-size:1.02rem; font-weight:500; letter-spacing:.02em; color:#D7F5EA;
+  border-left:2px solid rgba(255,255,255,.35); padding-left:.8rem; }
+.fs-hero-sub { margin:.85rem 0 1rem; font-size:1.03rem; line-height:1.55; color:#D5E0EC; }
+.fs-pills { display:flex; gap:.45rem; flex-wrap:wrap; }
+.fs-pills span { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20); color:#EAF2F9;
+  border-radius:999px; padding:.22rem .8rem; font-size:.8rem; backdrop-filter:blur(2px); }
 
-/* Brand green for buttons and tabs even if the theme file is not deployed. */
-button[kind="primary"], button[data-testid="stBaseButton-primary"],
-button[data-testid="stBaseButton-primaryFormSubmit"] {
-    background-color:#0B6E4F !important; border-color:#0B6E4F !important; color:#fff !important; }
-button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
-    background-color:#0A5C42 !important; border-color:#0A5C42 !important; }
-div[data-baseweb="tab-highlight"] { background-color:#1F9D75 !important; }
-button[data-baseweb="tab"][aria-selected="true"], button[data-baseweb="tab"][aria-selected="true"] p {
-    color:#1F9D75 !important; }
+/* ---- summary strip ------------------------------------------------- */
+.fs-strip { background:linear-gradient(90deg,#0F1B2D,#14304A); color:#E8EEF5; border-radius:12px; padding:.75rem 1.2rem;
+  display:flex; gap:.4rem 1.7rem; flex-wrap:wrap; align-items:center; margin:.2rem 0 .9rem; font-size:.9rem;
+  box-shadow:0 6px 18px rgba(15,27,45,.18); }
+.fs-strip b { color:#fff; font-weight:600; }
+.fs-strip .k { color:#8FB0CE; margin-right:.4rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+
+/* ---- cards: translucent surface so they read in light and dark ----- */
+.fs-step { background:rgba(128,128,128,.09); border:1px solid rgba(128,128,128,.28); border-radius:14px;
+  padding:1rem 1.15rem; height:100%; margin-bottom:.6rem; }
+.fs-step .n { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%;
+  background:#0B6E4F; color:#fff; font-weight:600; font-size:.95rem; }
+.fs-step h4 { margin:.55rem 0 .25rem; font-size:1.02rem; color:inherit; }
+.fs-step p { margin:0; color:inherit; opacity:.75; font-size:.88rem; line-height:1.45; }
+.fs-feat { background:rgba(128,128,128,.07); border:1px solid rgba(128,128,128,.25); border-top:3px solid var(--accent,#1F9D75);
+  border-radius:14px; padding:1rem 1.2rem; height:100%; }
+.fs-feat h4 { margin:0 0 .5rem; font-family:'Source Serif 4', Georgia, serif; font-size:1.15rem; color:inherit; }
+.fs-feat ul { margin:0; padding-left:1.05rem; color:inherit; opacity:.85; font-size:.9rem; line-height:1.7; }
+.fs-note { color:inherit; opacity:.7; font-size:.85rem; }
+
+.fs-kpi { background:rgba(128,128,128,.08); border:1px solid rgba(128,128,128,.26); border-top:3px solid var(--accent,#1F9D75);
+  border-radius:12px; padding:.8rem 1rem .75rem; min-height:122px; }
+.fs-kpi-l { font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; opacity:.72; font-weight:600; min-height:1.9em; }
+.fs-kpi-v { font-family:'Source Serif 4', Georgia, serif; font-weight:700; font-size:1.85rem; line-height:1.15; margin:.15rem 0 .4rem; }
+.fs-chip { display:inline-block; font-size:.76rem; font-weight:600; padding:.12rem .55rem; border-radius:999px;
+  background:rgba(128,128,128,.16); }
+.fs-chip.up { background:rgba(31,157,117,.18); color:#1F9D75; }
+.fs-chip.down { background:rgba(224,88,77,.18); color:#E0584D; }
+.fs-chip.empty { visibility:hidden; }
+
+.fs-sec { margin:1.3rem 0 .6rem; }
+.fs-sec h3 { font-family:'Source Serif 4', Georgia, serif; font-size:1.4rem; margin:0; padding:0; color:inherit; }
+.fs-sec p { margin:.15rem 0 0; opacity:.7; font-size:.9rem; }
+.fs-card-title { font-weight:600; font-size:.98rem; margin:.1rem 0 .1rem; color:inherit; }
+
+.fs-obs { display:flex; gap:.8rem; align-items:flex-start; background:rgba(128,128,128,.08);
+  border:1px solid rgba(128,128,128,.25); border-radius:12px; padding:.7rem 1rem; margin-bottom:.5rem; font-size:.95rem; line-height:1.5; color:inherit; }
+.fs-obs .no { flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#0B6E4F; color:#fff; font-weight:600;
+  font-size:.82rem; display:flex; align-items:center; justify-content:center; margin-top:.05rem; }
+
+.fs-foot { margin-top:2.4rem; border-top:1px solid rgba(128,128,128,.3); padding:1rem .2rem 0; display:flex;
+  justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; color:inherit; font-size:.84rem; }
+.fs-foot .l b { font-family:'Source Serif 4', Georgia, serif; font-size:1.05rem; }
+.fs-foot .l b span { color:#1F9D75; }
+.fs-foot .r { opacity:.75; }
+.fs-foot a { color:#1F9D75; text-decoration:none; font-weight:600; }
+
+/* ---- tabs as pills -------------------------------------------------- */
+div[data-baseweb="tab-list"] { gap:.4rem; flex-wrap:wrap; }
+div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] { display:none !important; }
+button[data-baseweb="tab"] { height:auto; padding:.42rem 1rem; border-radius:999px; background:rgba(128,128,128,.12);
+  font-weight:500; transition:background .15s; }
+button[data-baseweb="tab"]:hover { background:rgba(31,157,117,.2); }
+button[data-baseweb="tab"][aria-selected="true"] { background:#0B6E4F !important; }
+button[data-baseweb="tab"][aria-selected="true"] p { color:#fff !important; }
+
+/* ---- native widgets ------------------------------------------------- */
+button[kind="primary"], button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"] {
+  background-color:#0B6E4F !important; border-color:#0B6E4F !important; color:#fff !important; border-radius:10px !important; font-weight:600; }
+button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover { background-color:#0A5C42 !important; border-color:#0A5C42 !important; }
+button[kind="secondary"], button[data-testid="stBaseButton-secondary"] { border-radius:10px !important; }
+div[data-testid="stExpander"] details { border-radius:12px; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:14px; }
+div[data-testid="stFileUploaderDropzone"] { border-radius:12px; }
 </style>
 """
 
@@ -133,11 +182,50 @@ def shim(rep: Report, df: pd.DataFrame) -> SimpleNamespace:
     return SimpleNamespace(df=df, extra=rep.extra, key=rep.key)
 
 
+ACCENTS = ["#1F9D75", "#4F7CAC", "#E09F3E", "#3AA6A0", "#8E5572"]
+
+
+def _tone(delta: str | None, dcolor: str) -> tuple[str, str]:
+    """(css class, arrow) for a KPI delta."""
+    if not delta:
+        return "empty", ""
+    d = delta.strip()
+    positive, negative = d.startswith("+"), d.startswith("-")
+    arrow = "\u25B2 " if positive else "\u25BC " if negative else ""
+    if dcolor == "off" or not (positive or negative):
+        return "flat", arrow
+    good = positive if dcolor == "normal" else negative
+    return ("up" if good else "down"), arrow
+
+
 def kpi_row(items: list[tuple[str, str, str | None, str]]) -> None:
     """items: (label, value, delta, delta_color)"""
     cols = st.columns(len(items))
-    for col, (label, value, delta, dcolor) in zip(cols, items):
-        col.metric(label, value, delta=delta, delta_color=dcolor)
+    for i, (col, (label, value, delta, dcolor)) in enumerate(zip(cols, items)):
+        tone, arrow = _tone(delta, dcolor)
+        chip = (f"<div class='fs-chip {tone}'>{arrow}{delta}</div>" if delta
+                else "<div class='fs-chip empty'>&nbsp;</div>")
+        col.markdown(
+            f"<div class='fs-kpi' style='--accent:{ACCENTS[i % len(ACCENTS)]}'>"
+            f"<div class='fs-kpi-l'>{label}</div><div class='fs-kpi-v'>{value}</div>{chip}</div>",
+            unsafe_allow_html=True)
+
+
+def section(title: str, sub: str | None = None) -> None:
+    extra = f"<p>{sub}</p>" if sub else ""
+    st.markdown(f"<div class='fs-sec'><h3>{title}</h3>{extra}</div>", unsafe_allow_html=True)
+
+
+def chart_card(title: str, fig, key: str, empty: str = "Not enough data for this chart.") -> None:
+    with st.container(border=True):
+        st.markdown(f"<div class='fs-card-title'>{title}</div>", unsafe_allow_html=True)
+        plot(fig, key, empty)
+
+
+def observations(texts) -> None:
+    for i, text in enumerate(texts, 1):
+        st.markdown(f"<div class='fs-obs'><div class='no'>{i}</div><div>{text}</div></div>",
+                    unsafe_allow_html=True)
 
 
 def fmt(m: dict, key: str, kind: str) -> str:
@@ -186,11 +274,17 @@ def run_analysis(content: bytes, source: str) -> None:
 
 def header() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    by = f"<span class='fs-by'>by {config.AUTHOR_NAME}</span>" if config.AUTHOR_NAME else ""
     st.markdown(
-        "<div class='fs-brand'><p class='fs-title'>Fin<span>Sight</span></p></div>"
-        "<p class='fs-tag'>Upload a ledger workbook and get receivables, margin, "
-        "inventory and customer analytics in one pass, with interactive charts "
-        "and a downloadable Excel report pack.</p>",
+        "<div class='fs-hero'><div class='fs-hero-in'>"
+        "<div class='fs-eyebrow'>Finance analytics for FP&amp;A</div>"
+        f"<div class='fs-hero-title'><span>Fin<span class='g'>Sight</span></span>{by}</div>"
+        "<p class='fs-hero-sub'>Upload a ledger workbook and get receivables, margin, inventory "
+        "and customer analytics in one pass, with interactive charts and a downloadable Excel "
+        "report pack.</p>"
+        "<div class='fs-pills'><span>Receivables and DSO</span><span>Margin and mix</span>"
+        "<span>Revenue bridge</span><span>Inventory and expiry</span><span>Working capital</span>"
+        "<span>Excel report pack</span></div></div></div>",
         unsafe_allow_html=True)
 
 
@@ -231,25 +325,26 @@ def input_panel(expanded: bool) -> None:
 
 
 def landing() -> None:
-    st.markdown("### What you get")
-    a, b, c = st.columns(3, gap="large")
-    with a:
-        st.markdown(
-            "**Cash and credit**\n\n- Receivables aging against credit terms\n"
-            "- DSO, past-due and 90+ day exposure\n- Customers that stopped buying\n"
-            "- Customer-by-customer drill-down")
-    with b:
-        st.markdown(
-            "**Margin and mix**\n\n- Gross profit by customer, item, department and manager\n"
-            "- Items sold below cost\n- Pareto (ABC) concentration\n"
-            "- Year-on-year revenue bridge: new, lost, growing, declining")
-    with c:
-        st.markdown(
-            "**Inventory and working capital**\n\n- Stock cover, reorder levels and dead stock\n"
-            "- Expiry risk and turnover (DIO)\n- Receivables plus inventory tied up\n"
-            "- US state map and city treemap")
+    section("What you get", "Everything below is built from the one workbook you upload.")
+    a, b, c = st.columns(3, gap="medium")
+    cards = [
+        (a, "#1F9D75", "Cash and credit", [
+            "Receivables aging against credit terms", "DSO, past-due and 90+ day exposure",
+            "Customers that have stopped buying", "Customer-by-customer drill-down"]),
+        (b, "#4F7CAC", "Margin and mix", [
+            "Gross profit by customer, item, department and manager", "Items sold below cost",
+            "Pareto (ABC) concentration",
+            "Revenue bridge: new, lost, growing, declining"]),
+        (c, "#E09F3E", "Inventory and working capital", [
+            "Stock cover, reorder levels and dead stock", "Expiry risk, turnover and DIO",
+            "Receivables plus inventory tied up", "US state map and city treemap"]),
+    ]
+    for col, accent, title, items in cards:
+        li = "".join(f"<li>{t}</li>" for t in items)
+        col.markdown(f"<div class='fs-feat' style='--accent:{accent}'><h4>{title}</h4><ul>{li}</ul></div>",
+                     unsafe_allow_html=True)
     st.markdown(
-        "<p class='fs-note'>The sample file is generated data modelled on a "
+        "<p class='fs-note' style='margin-top:.9rem'>The sample file is generated data modelled on a "
         "Walmart-style US business. It is not real Walmart data.</p>",
         unsafe_allow_html=True)
 
@@ -293,21 +388,17 @@ def tab_summary(r: Results) -> None:
         ("Tied up in AR + stock", fmt(m, "wc_tied", "usd"),
          f"{m['wc_pct_sales']:.0%} of sales", "off"),
     ])
-    st.markdown("#### Key observations")
-    for text in s.insights:
-        st.markdown(f"<div class='fs-obs'>{text}</div>", unsafe_allow_html=True)
+    section("Key observations", "A plain-language read of the numbers, generated from the data.")
+    observations(s.insights)
 
-    st.markdown("#### Sales, gross profit and margin by month")
-    plot(charts.monthly_trend(s.monthly), "ex_trend")
+    chart_card("Sales, gross profit and margin by month", charts.monthly_trend(s.monthly), "ex_trend")
 
     left, right = st.columns(2, gap="large")
     with left:
-        st.markdown("#### Where revenue moved year on year")
-        plot(charts.revenue_bridge(s.bridge), "ex_bridge",
+        chart_card("Where revenue moved year on year", charts.revenue_bridge(s.bridge), "ex_bridge",
              "A revenue bridge needs 24 months of sales history.")
     with right:
-        st.markdown("#### Receivables by age")
-        plot(charts.aging_buckets(r.reports["1"]), "ex_aging")
+        chart_card("Receivables by age", charts.aging_buckets(r.reports["1"]), "ex_aging")
 
     with st.expander("All KPIs and how each is calculated"):
         for group, items in kpis.KPI_GROUPS:
@@ -335,13 +426,10 @@ def tab_receivables(r: Results) -> None:
     view = shim(rep, df)
     a, b = st.columns(2, gap="large")
     with a:
-        st.markdown("#### Aging profile")
-        plot(charts.aging_buckets(view), "rec_aging")
+        chart_card("Aging profile", charts.aging_buckets(view), "rec_aging")
     with b:
-        st.markdown("#### Aging by account manager")
-        plot(charts.aging_by_manager(shim(rep, rep.df)), "rec_mgr_chart")
-    st.markdown("#### Largest past-due balances")
-    plot(charts.top_overdue(view), "rec_top")
+        chart_card("Aging by account manager", charts.aging_by_manager(shim(rep, rep.df)), "rec_mgr_chart")
+    chart_card("Largest past-due balances", charts.top_overdue(view), "rec_top")
     with st.expander("Table: Receivables aging", expanded=True):
         table(rep, "tbl_1", df=df)
 
@@ -362,40 +450,32 @@ def tab_customers(r: Results) -> None:
     with t1:
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### Net sales by month")
-            plot(charts.month_total_line(rep["2"], r.data.report_date), "cu_month")
+            chart_card("Net sales by month", charts.month_total_line(rep["2"], r.data.report_date), "cu_month")
         with b:
-            st.markdown("#### Top 10 customers")
-            plot(charts.top_bar(rep["2"].df, "customer", "total"), "cu_top")
+            chart_card("Top 10 customers", charts.top_bar(rep["2"].df, "customer", "total"), "cu_top")
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### Concentration (ABC)")
-            plot(charts.pareto(rep["14"].df, "customer"), "cu_pareto")
+            chart_card("Concentration (ABC)", charts.pareto(rep["14"].df, "customer"), "cu_pareto")
         with b:
-            st.markdown("#### Sales by customer segment")
-            plot(charts.segment_mix(r.data), "cu_seg")
+            chart_card("Sales by customer segment", charts.segment_mix(r.data), "cu_seg")
         report_table(rep["2"], "Table: Monthly sales by customer")
         report_table(rep["14"], "Table: Customer ABC")
     with t2:
-        st.markdown("#### Customers that bought in the last 12 months but have stopped")
-        plot(charts.lapse_bands(rep["2A"]), "cu_lapse")
+        chart_card("Customers that bought in the last 12 months but have stopped", charts.lapse_bands(rep["2A"]), "cu_lapse")
         table(rep["2A"], "tbl_2A")
     with t3:
         if "16" in rep:
-            st.markdown("#### Change in sales by customer status")
-            plot(charts.growth_status(rep["16"]), "cu_growth")
+            chart_card("Change in sales by customer status", charts.growth_status(rep["16"]), "cu_growth")
             table(rep["16"], "tbl_16")
         else:
             st.info("The customer revenue bridge needs sales history for the 24 "
                     "months to the report date.")
     with t4:
-        st.markdown("#### Sales against margin, by customer")
-        plot(charts.gp_scatter(rep["6"].df, "customer"), "cu_gp")
+        chart_card("Sales against margin, by customer", charts.gp_scatter(rep["6"].df, "customer"), "cu_gp")
         report_table(rep["6"], "Table: Customer profitability", expanded=True)
     with t5:
         df = rep["12"].df.head(25)
-        st.markdown("#### GP % by month, top 25 customers by fiscal-year sales")
-        plot(charts.gp_heatmap(shim(rep["12"], df), "customer"), "cu_heat")
+        chart_card("GP % by month, top 25 customers by fiscal-year sales", charts.gp_heatmap(shim(rep["12"], df), "customer"), "cu_heat")
         report_table(rep["12"], "Table: Monthly gross profit by customer", height=480)
 
 
@@ -414,43 +494,33 @@ def tab_products(r: Results) -> None:
     with t1:
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### Department sales and margin")
-            plot(charts.department_margin(rep["10"]), "pr_dept")
+            chart_card("Department sales and margin", charts.department_margin(rep["10"]), "pr_dept")
         with b:
-            st.markdown("#### Department sales by month")
-            plot(charts.department_monthly(rep["10"], r.data.report_date), "pr_dept_m")
+            chart_card("Department sales by month", charts.department_monthly(rep["10"], r.data.report_date), "pr_dept_m")
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### Top 15 items by sales")
-            plot(charts.top_bar(rep["15"].df, "item", "sales", n=15), "pr_top")
+            chart_card("Top 15 items by sales", charts.top_bar(rep["15"].df, "item", "sales", n=15), "pr_top")
         with b:
-            st.markdown("#### Item concentration (ABC)")
-            plot(charts.pareto(rep["15"].df, "item"), "pr_pareto")
+            chart_card("Item concentration (ABC)", charts.pareto(rep["15"].df, "item"), "pr_pareto")
         report_table(rep["10"], "Table: Sales by department")
         report_table(rep["3"], "Table: Monthly sales by item")
         report_table(rep["15"], "Table: Item ABC")
     with t2:
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### Items by margin band")
-            plot(charts.gp_band_distribution(rep["7"].df), "pr_band")
+            chart_card("Items by margin band", charts.gp_band_distribution(rep["7"].df), "pr_band")
         with b:
-            st.markdown("#### Best and worst 10 items by gross profit")
-            plot(charts.gp_extremes(rep["7A"], rep["7B"]), "pr_ext")
-        st.markdown("#### Sales against margin, by item")
-        plot(charts.gp_scatter(rep["7"].df, "item"), "pr_scatter")
+            chart_card("Best and worst 10 items by gross profit", charts.gp_extremes(rep["7A"], rep["7B"]), "pr_ext")
+        chart_card("Sales against margin, by item", charts.gp_scatter(rep["7"].df, "item"), "pr_scatter")
         report_table(rep["7"], "Table: Item profitability", expanded=True)
         report_table(rep["7A"], "Table: Top 50 items by gross profit")
         report_table(rep["7B"], "Table: Bottom 50 items by gross profit")
     with t3:
-        st.markdown("#### Items that sold in the last 12 months but have stopped")
-        plot(charts.lapse_bands(rep["3A"], "item", "total"), "pr_lapse")
+        chart_card("Items that sold in the last 12 months but have stopped", charts.lapse_bands(rep["3A"], "item", "total"), "pr_lapse")
         table(rep["3A"], "tbl_3A")
     with t4:
-        st.markdown("#### GP % by department and month")
-        plot(charts.gp_heatmap(rep["12A"], "department"), "pr_heat")
-        st.markdown("#### GP % by account manager")
-        plot(charts.gp_trend_lines(rep["12B"], "account_manager"), "pr_mgr")
+        chart_card("GP % by department and month", charts.gp_heatmap(rep["12A"], "department"), "pr_heat")
+        chart_card("GP % by account manager", charts.gp_trend_lines(rep["12B"], "account_manager"), "pr_mgr")
         report_table(rep["12A"], "Table: Monthly gross profit by department")
         report_table(rep["12B"], "Table: Monthly gross profit by account manager")
         report_table(rep["12C"], "Table: Monthly gross profit by item", height=480)
@@ -472,18 +542,14 @@ def tab_inventory(r: Results) -> None:
     with t1:
         a, b = st.columns(2, gap="large")
         with a:
-            st.markdown("#### How long stock lasts")
-            plot(charts.stock_lasts(rep["4"]), "inv_lasts")
+            chart_card("How long stock lasts", charts.stock_lasts(rep["4"]), "inv_lasts")
         with b:
-            st.markdown("#### Cost held beyond 120 days of cover")
-            plot(charts.excess_by_department(rep["8"]), "inv_excess")
-        st.markdown("#### Days of cover against stock value")
-        plot(charts.cover_scatter(rep["8"]), "inv_scatter")
+            chart_card("Cost held beyond 120 days of cover", charts.excess_by_department(rep["8"]), "inv_excess")
+        chart_card("Days of cover against stock value", charts.cover_scatter(rep["8"]), "inv_scatter")
         report_table(rep["8"], "Table: Stock cover", expanded=True)
         report_table(rep["4"], "Table: Reorder levels")
     with t2:
-        st.markdown("#### Stock value by time to expiry")
-        plot(charts.expiry_value(rep["5"]), "inv_expiry")
+        chart_card("Stock value by time to expiry", charts.expiry_value(rep["5"]), "inv_expiry")
         cats = ["All"] + [c for c in rep["5"].df["category"].unique()]
         pick = st.selectbox("Show lots in category", cats, key="exp_cat")
         df = rep["5"].df if pick == "All" else rep["5"].df[rep["5"].df["category"] == pick]
@@ -491,26 +557,21 @@ def tab_inventory(r: Results) -> None:
     with t3:
         a, b = st.columns([3, 2], gap="large")
         with a:
-            st.markdown("#### Annualised turnover by department")
-            plot(charts.turnover_by_department(rep["13"]), "inv_turn")
+            chart_card("Annualised turnover by department", charts.turnover_by_department(rep["13"]), "inv_turn")
         with b:
-            st.markdown("#### Observations")
-            for text in rep["13A"].df["observation"]:
-                st.markdown(f"<div class='fs-obs'>{text}</div>", unsafe_allow_html=True)
+            section("Observations")
+            observations(rep["13A"].df["observation"])
         report_table(rep["13"], "Table: Inventory turnover", expanded=True)
 
 
 def tab_geography(r: Results) -> None:
     rep = r.reports
-    st.markdown("#### Net sales by US state")
-    plot(charts.state_map(rep["9"]), "geo_map")
+    chart_card("Net sales by US state", charts.state_map(rep["9"]), "geo_map")
     a, b = st.columns([2, 3], gap="large")
     with a:
-        st.markdown("#### Top states")
-        plot(charts.state_bar(rep["9"]), "geo_bar")
+        chart_card("Top states", charts.state_bar(rep["9"]), "geo_bar")
     with b:
-        st.markdown("#### State and city (size = sales, colour = GP %)")
-        plot(charts.city_treemap(rep["11"]), "geo_tree")
+        chart_card("State and city (size = sales, colour = GP %)", charts.city_treemap(rep["11"]), "geo_tree")
     report_table(rep["9"], "Table: Sales by state", expanded=True)
     report_table(rep["11"], "Table: Sales by city")
 
@@ -547,7 +608,7 @@ def tab_drilldown(r: Results) -> None:
         st.caption(f"{info['segment']}  |  {info['city']}, {info['state']}  |  "
                    f"Account manager: {info['account_manager']}  |  "
                    f"Credit terms: {int(info['terms'])} days")
-        plot(charts.entity_monthly(sub, rd, "Monthly net sales and margin"), "dd_c_chart")
+        chart_card("Monthly net sales and margin", charts.entity_monthly(sub, rd), "dd_c_chart")
         top = (sub12.groupby(["item", "department"])
                .agg(units=("qty", "sum"), sales=("net_sales", "sum"),
                     gross_profit=("gross_profit", "sum")).reset_index()
@@ -578,7 +639,7 @@ def tab_drilldown(r: Results) -> None:
             ("Days of cover", f"{cover['cover'].iloc[0]:.0f}" if len(cover) and pd.notna(cover['cover'].iloc[0]) else "n/a",
              cover["status"].iloc[0] if len(cover) else None, "off"),
         ])
-        plot(charts.entity_monthly(sub, rd, "Monthly net sales and margin"), "dd_i_chart")
+        chart_card("Monthly net sales and margin", charts.entity_monthly(sub, rd), "dd_i_chart")
         buyers = (sub12.groupby("customer")
                   .agg(units=("qty", "sum"), sales=("net_sales", "sum"),
                        gross_profit=("gross_profit", "sum")).reset_index()
@@ -605,23 +666,25 @@ def tab_reports(r: Results) -> None:
             for k in keys]
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", key="rep_index",
                  height=min(40 + 35 * len(rows), 900))
-    st.markdown("#### Preview any report")
+    section("Preview any report")
     labels = {f"{k}  {r.reports[k].sheet}": k for k in keys}
     pick = st.selectbox("Report", list(labels), key="rep_pick")
     table(r.reports[labels[pick]], f"prev_{labels[pick]}", height=460)
 
 
 def footer() -> None:
-    bits = []
-    if config.AUTHOR_NAME:
-        bits.append(f"Built by {config.AUTHOR_NAME}")
+    who = f" by {config.AUTHOR_NAME}" if config.AUTHOR_NAME else ""
+    links = []
     if config.LINKEDIN_URL:
-        bits.append(f"<a href='{config.LINKEDIN_URL}' target='_blank'>LinkedIn</a>")
+        links.append(f"<a href='{config.LINKEDIN_URL}' target='_blank'>LinkedIn</a>")
     if config.GITHUB_URL:
-        bits.append(f"<a href='{config.GITHUB_URL}' target='_blank'>Source code</a>")
-    bits.append("Python, pandas, Plotly and Streamlit")
-    bits.append("Sample data is synthetic and is not real Walmart data")
-    st.markdown(f"<div class='fs-foot'>{'  |  '.join(bits)}</div>", unsafe_allow_html=True)
+        links.append(f"<a href='{config.GITHUB_URL}' target='_blank'>Source code</a>")
+    links_html = ("  |  ".join(links) + "  |  ") if links else ""
+    st.markdown(
+        f"<div class='fs-foot'><div class='l'><b>Fin<span>Sight</span></b>{who}</div>"
+        f"<div class='r'>{links_html}Python, pandas, Plotly and Streamlit  |  "
+        "Sample data is synthetic and is not real Walmart data</div></div>",
+        unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
